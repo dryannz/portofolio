@@ -1,0 +1,552 @@
+/*
+  Arah desain: satu set gambar kerja (cyanotype). Alasan tiap keputusan ada di DESIGN.md.
+  Warna aksen amber dipakai hanya untuk: tombol utama, garis sumbu & penanda di gambar,
+  filter aktif, dan cincin fokus.
+*/
+:root {
+  --paper: #0b2238;
+  --paper-2: #0f2b46;
+  --paper-3: #15395a;
+  --grid-minor: rgba(133, 183, 235, 0.06);
+  --grid-major: rgba(133, 183, 235, 0.12);
+  --line: #4a7aa8;
+  --line-soft: rgba(133, 183, 235, 0.26);
+  --ink: #eaf2fb;
+  --ink-2: #b4cce6;
+  --ink-3: #8fabc9;
+  --amber: #f5a524;
+  --amber-hover: #ffb84d;
+  --amber-ink: #2b1a00;
+  --live: #4ade80;
+
+  --f-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --f-body: "IBM Plex Sans", system-ui, sans-serif;
+
+  --wrap: 1160px;
+  --gutter: clamp(20px, 4vw, 40px);
+  --radius: 4px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+
+body {
+  margin: 0;
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(var(--grid-major) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-major) 1px, transparent 1px),
+    linear-gradient(var(--grid-minor) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-minor) 1px, transparent 1px);
+  background-size: 96px 96px, 96px 96px, 16px 16px, 16px 16px;
+  color: var(--ink);
+  font-family: var(--f-body);
+  font-size: 16px;
+  line-height: 1.65;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; }
+a, button, summary, label[for] { cursor: pointer; }
+img, svg { display: block; max-width: 100%; }
+:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
+
+.skip {
+  position: absolute; left: 12px; top: -60px; z-index: 100;
+  background: var(--amber); color: var(--amber-ink);
+  padding: 10px 14px; font-weight: 600; text-decoration: none; border-radius: var(--radius);
+}
+.skip:focus { top: 12px; }
+
+/* ---------- bilah atas ---------- */
+.topbar {
+  position: sticky; top: 0; z-index: 50;
+  display: flex; align-items: center; gap: 24px;
+  padding: 10px var(--gutter);
+  background: var(--paper);
+  border-bottom: 1px solid var(--line-soft);
+}
+.brand {
+  font-family: var(--f-display); font-size: 24px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .02em; text-decoration: none; line-height: 1;
+  display: inline-flex; align-items: center; min-height: 44px;
+}
+.nav { display: flex; gap: 2px; margin-left: auto; }
+.nav a {
+  display: inline-flex; align-items: center; min-height: 44px;
+  padding: 0 12px; border-radius: var(--radius);
+  text-decoration: none; font-size: 15px; color: var(--ink-2);
+  transition: color .15s, background-color .15s;
+}
+.nav a:hover { color: var(--ink); background: var(--paper-2); }
+.nav a[aria-current="true"] { color: var(--ink); box-shadow: inset 0 -2px 0 var(--ink); border-radius: 0; }
+
+/* ---------- tombol ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; padding: 0 20px;
+  font-family: var(--f-body); font-size: 15px; font-weight: 600;
+  text-decoration: none; border-radius: var(--radius);
+  border: 1.5px solid transparent; background: transparent; color: inherit;
+  transition: background-color .15s, border-color .15s, transform .1s;
+}
+.btn:active { transform: translateY(1px); }
+.btn-primary { background: var(--amber); color: var(--amber-ink); }
+.btn-primary:hover { background: var(--amber-hover); }
+.btn-line { border-color: var(--line); color: var(--ink); }
+.btn-line:hover { border-color: var(--ink-2); background: var(--paper-2); }
+.btn-small { min-height: 44px; padding: 0 16px; font-size: 14px; }
+
+/* ---------- kerangka bagian ---------- */
+.sheet {
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: 88px var(--gutter);
+}
+
+/* Motif utama: judul bagian diukur oleh garis ukur, seperti di gambar kerja. */
+.sec-head { display: flex; align-items: center; gap: 20px; margin: 0 0 36px; }
+.h2 {
+  font-family: var(--f-display); font-weight: 600;
+  font-size: clamp(38px, 5vw, 54px); line-height: 1; margin: 0;
+}
+.dimline {
+  flex: 1; height: 1px; background: var(--line); position: relative; min-width: 40px;
+}
+.dimline::before, .dimline::after {
+  content: ""; position: absolute; top: -6px; width: 1px; height: 13px; background: var(--line);
+}
+.dimline::before { left: 0; }
+.dimline::after { right: 0; }
+
+.h3 { font-size: 19px; font-weight: 600; line-height: 1.35; margin: 0 0 6px; }
+.body { color: var(--ink-2); max-width: 64ch; margin: 0 0 16px; }
+.muted { color: var(--ink-3); }
+
+.dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--live); flex: none; }
+
+/* ---------- hero ---------- */
+.hero { padding-top: 56px; padding-bottom: 72px; }
+.hero-grid {
+  display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 64px); align-items: center;
+}
+.hero-copy { container-type: inline-size; }
+.name-dim { display: flex; align-items: center; gap: 12px; color: var(--ink-3); }
+.name-dim .dimline { background: var(--ink-3); }
+.name-dim .dimline::before, .name-dim .dimline::after { background: var(--ink-3); }
+.name-dim span:not(.dimline) { font-size: 14px; text-align: center; }
+
+.hero-name {
+  font-family: var(--f-display); font-weight: 700; text-transform: uppercase;
+  font-size: clamp(64px, 19vw, 140px); line-height: .82; letter-spacing: -.01em;
+  margin: 12px 0 28px;
+}
+@supports (font-size: 1cqi) {
+  .hero-name { font-size: clamp(64px, 27cqi, 184px); }
+}
+.hero-lead { font-size: 18px; color: var(--ink-2); max-width: 46ch; margin: 0 0 32px; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* ---------- label lembar (pilihan pemilik: dipertahankan sebagai ciri gambar kerja) ---------- */
+.sheet-label {
+  display: flex; align-items: center; gap: 14px; margin: 0 0 22px;
+  font-family: var(--f-display); font-size: 15px; font-weight: 600;
+  letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3);
+}
+.sheet-label .sheet-no { color: var(--amber); }
+
+/* ---------- hero: lapisan parallax ---------- */
+.hero { position: relative; overflow: hidden; max-width: none; padding-left: max(var(--gutter), calc((100% - var(--wrap)) / 2 + var(--gutter))); padding-right: max(var(--gutter), calc((100% - var(--wrap)) / 2 + var(--gutter))); }
+.hero > * { position: relative; }
+.hero .construct {
+  position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none;
+  fill: none; stroke: rgba(133, 183, 235, .16); stroke-width: 1;
+}
+.hero .construct .axis { stroke: rgba(245, 165, 36, .22); stroke-dasharray: 18 5 3 5; }
+.hero .construct .fill { fill: rgba(245, 165, 36, .4); stroke: none; }
+.motion .hero .construct { transform: translate3d(0, calc(var(--py, 0) * .45px), 0); }
+/* Lapisan depan naik lebih cepat dari scroll, latar paling lambat. Arahnya ke atas
+   supaya tag dan petunjuknya menjauh dari kotak judul di bawahnya, bukan menimpanya. */
+.motion .hero .layer-mid { transform: translate3d(0, calc(var(--py, 0) * -.06px), 0); }
+.motion .hero .layer-near { transform: translate3d(0, calc(var(--py, 0) * -.16px), 0); }
+
+/* ---------- tag nama ---------- */
+.tag-area { display: flex; flex-direction: column; align-items: center; }
+.tag-area { position: relative; }
+.tag-stage { position: relative; width: 100%; height: 470px; margin-top: -56px; touch-action: pan-y; }
+.tag-wire { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.tag-wire line { stroke: var(--ink-2); stroke-width: 1.5; }
+.tag-pin { fill: var(--paper); stroke: var(--amber); stroke-width: 2; }
+.tag {
+  position: absolute; left: 0; top: 0; width: 272px;
+  transform-origin: 50% 18px; will-change: transform;
+  background: var(--paper-2); border: 1.5px solid var(--ink-2); border-radius: 6px;
+  padding: 34px 18px 16px; cursor: grab; touch-action: none; user-select: none;
+  box-shadow: 0 18px 40px rgba(2, 10, 20, .45); /* satu-satunya bayangan: tag melayang di atas kertas */
+}
+.tag.is-grabbed { cursor: grabbing; }
+.tag-hole {
+  position: absolute; left: 50%; top: 10px; width: 16px; height: 16px; margin-left: -8px;
+  border-radius: 50%; background: var(--paper); border: 1.5px solid var(--ink-2);
+}
+.tag-head {
+  display: flex; justify-content: space-between; gap: 8px; margin: 0 0 14px; padding-bottom: 10px;
+  border-bottom: 1px dashed var(--line);
+  font-family: var(--f-display); font-size: 15px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3);
+}
+.tag-body { display: flex; gap: 14px; align-items: flex-start; }
+.tag-photo { width: 88px; height: 110px; flex: none; object-fit: cover; border: 1px solid var(--line); pointer-events: none; }
+.tag-photo-empty {
+  display: flex; align-items: flex-end; padding: 6px;
+  background:
+    linear-gradient(to top right, transparent calc(50% - .5px), var(--line) 50%, transparent calc(50% + .5px)),
+    linear-gradient(to top left, transparent calc(50% - .5px), var(--line) 50%, transparent calc(50% + .5px)),
+    var(--paper);
+  font-size: 12px; color: var(--ink-3);
+}
+.tag-id { min-width: 0; }
+.tag-name { margin: 0 0 6px; font-family: var(--f-display); font-weight: 700; font-size: 38px; line-height: .9; text-transform: uppercase; }
+.tag-line { margin: 0; font-size: 13px; line-height: 1.45; color: var(--ink-2); }
+.tag-status { display: flex; align-items: center; gap: 8px; margin: 14px 0 0; padding-top: 10px; border-top: 1px solid var(--line-soft); font-size: 13px; font-weight: 500; }
+/* Label penunjuk di bawah tag: panah amber seperti garis penunjuk nomor bagian di gambar baut.
+   Posisi atasnya diatur dari HangingTag.jsx sesuai tinggi tag. */
+.tag-callout {
+  position: absolute; left: 50%; top: 410px; transform: translateX(-50%); margin: 0;
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  font-size: 14px; color: var(--ink-2); white-space: nowrap; pointer-events: none;
+  transition: opacity .4s;
+}
+.tag-callout svg { fill: none; stroke: var(--amber); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.tag-callout.is-hidden { opacity: 0; }
+/* Tombol untuk keyboard: tersembunyi sampai difokus dengan Tab, lalu muncul di bawah tag. */
+.tag-goyang {
+  position: absolute; left: 50%; bottom: 0; width: 1px; height: 1px; padding: 0; margin: 0;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+.tag-goyang:focus {
+  width: auto; height: auto; min-height: 44px; padding: 0 18px; overflow: visible; clip-path: none;
+  transform: translateX(-50%); border: 1.5px solid var(--amber); border-radius: 4px;
+  background: var(--paper-2); color: var(--ink); font: inherit; font-size: 15px; font-weight: 600; z-index: 2;
+}
+.tag-goyang:hover { color: var(--amber); }
+
+/* ---------- garis tergambar saat scroll ---------- */
+.motion .sec-head.draw .dimline { transform: scaleX(0); transform-origin: left; transition: transform 1s cubic-bezier(.6, 0, .2, 1) .1s; }
+.motion .sec-head.draw.is-drawn .dimline { transform: scaleX(1); }
+.motion .timeline.draw::before { transform: scaleY(0); transform-origin: top; transition: transform 1.4s cubic-bezier(.6, 0, .2, 1); }
+.motion .timeline.draw.is-drawn::before { transform: scaleY(1); }
+.motion .timeline.draw li::before { opacity: 0; transition: opacity .4s; }
+.motion .timeline.draw.is-drawn li::before { opacity: 1; }
+.motion .timeline.draw.is-drawn li:nth-child(2)::before { transition-delay: .35s; }
+.motion .timeline.draw.is-drawn li:nth-child(3)::before { transition-delay: .7s; }
+.motion .timeline.draw.is-drawn li:nth-child(4)::before { transition-delay: 1.05s; }
+/* clip-path dipasang di garis bingkai (::before), bukan di kotaknya: kalau kotaknya sendiri
+   terpotong habis, IntersectionObserver menganggapnya tidak terlihat dan animasi tak pernah jalan. */
+.motion .titleblock.draw { position: relative; border-color: transparent; }
+.motion .titleblock.draw::before {
+  content: ""; position: absolute; inset: -1.5px; pointer-events: none;
+  border: 1.5px solid var(--line);
+  clip-path: inset(0 100% 0 0); transition: clip-path 1s cubic-bezier(.6, 0, .2, 1) .2s;
+}
+.motion .titleblock.draw.is-drawn::before { clip-path: inset(0 0 0 0); }
+.motion .titleblock.draw > div { opacity: 0; transition: opacity .5s; }
+.motion .titleblock.draw.is-drawn > div { opacity: 1; }
+.motion .titleblock.draw.is-drawn > div:nth-child(2) { transition-delay: .35s; }
+.motion .titleblock.draw.is-drawn > div:nth-child(3) { transition-delay: .55s; }
+.motion .titleblock.draw.is-drawn > div:nth-child(4) { transition-delay: .75s; }
+.motion .titleblock.draw.is-drawn > div:nth-child(5) { transition-delay: .95s; }
+
+/* ---------- penampil baut 3D ---------- */
+.skills-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 56px); align-items: start; }
+.viewer { margin: 0; border: 1px solid var(--line-soft); background: var(--paper-2); }
+.viewer-stage { position: relative; }
+.viewer-stage:focus-visible { outline-offset: -3px; }
+.bolt3d { position: relative; width: 100%; aspect-ratio: 16 / 11; cursor: grab; touch-action: pan-y; }
+.bolt3d.is-dragging { cursor: grabbing; }
+.bolt3d canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.bolt3d-labels { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.bolt3d-labels line { stroke: var(--amber); stroke-width: 1; }
+.bolt3d-labels circle { fill: var(--paper-2); stroke: var(--amber); stroke-width: 1.5; }
+.bolt3d-labels text { font-family: var(--f-display); font-size: 16px; font-weight: 700; fill: var(--amber); text-anchor: middle; }
+.bolt3d-labels .is-active circle { fill: var(--amber); }
+.bolt3d-labels .is-active text { fill: var(--amber-ink); }
+.bolt3d-fallback { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 20px; cursor: default; }
+.bolt-static { width: 80%; height: auto; }
+.bolt-static .part { fill: none; stroke: var(--ink); stroke-width: 1.8; }
+.bolt-static .part.thin { stroke-width: 1; stroke: var(--ink-2); }
+.bolt-static .center { stroke: var(--amber); stroke-width: 1; stroke-dasharray: 14 4 2 4; }
+.bolt-static .thread line { stroke: var(--ink-3); stroke-width: 1; }
+.bolt-note { margin: 0; font-size: 14px; color: var(--ink-3); text-align: center; }
+.viewer-bar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 12px 16px; border-top: 1px solid var(--line-soft);
+}
+.viewer-hint { font-size: 14px; color: var(--ink-3); flex: 1 1 220px; }
+.viewer-actions { display: flex; gap: 8px; }
+.btn:disabled { cursor: not-allowed; opacity: .55; }
+
+.parts { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
+.parts li {
+  display: grid; grid-template-columns: 36px 1fr; gap: 14px; align-items: start;
+  padding: 14px 8px; border-bottom: 1px solid var(--line-soft); transition: background-color .15s;
+}
+.parts li.is-active { background: var(--paper-2); }
+.balloon {
+  width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center;
+  border: 1.5px solid var(--amber); color: var(--amber);
+  font-family: var(--f-display); font-weight: 700; font-size: 16px; transition: background-color .15s, color .15s;
+}
+.parts li.is-active .balloon { background: var(--amber); color: var(--amber-ink); }
+.part-name { margin: 0; font-family: var(--f-display); font-weight: 600; font-size: 23px; line-height: 1.15; }
+.part-of { display: block; font-family: var(--f-body); font-size: 13px; font-weight: 400; color: var(--ink-3); margin-top: 2px; }
+.part-items { margin: 6px 0 0; color: var(--ink-2); font-size: 15px; }
+
+/* ---------- koordinat kursor (pilihan pemilik) ---------- */
+.coords {
+  position: fixed; right: 16px; bottom: 14px; z-index: 40; pointer-events: none;
+  font-family: var(--f-display); font-size: 14px; font-weight: 600; letter-spacing: .06em; white-space: pre;
+  color: var(--ink-3); background: var(--paper); padding: 3px 10px; border: 1px solid var(--line-soft);
+}
+
+/* Kotak judul gambar kerja. */
+.titleblock {
+  display: grid; grid-template-columns: repeat(5, auto); margin: 32px 0 0 auto; width: fit-content;
+  border: 1.5px solid var(--line);
+}
+.titleblock > div { padding: 8px 16px; border-left: 1px solid var(--line-soft); }
+.titleblock > div:first-child { border-left: 0; }
+.titleblock dt { font-size: 12px; color: var(--ink-3); }
+.titleblock dd { margin: 2px 0 0; font-size: 15px; font-weight: 500; display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+
+/* ---------- profil ---------- */
+.split { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); }
+.spec { margin: 0; border-top: 1px solid var(--line); }
+.spec > div {
+  display: grid; grid-template-columns: 130px 1fr; gap: 16px;
+  padding: 12px 0; border-bottom: 1px solid var(--line-soft);
+}
+.spec dt { font-size: 14px; color: var(--ink-3); }
+.spec dd { margin: 0; font-size: 15px; }
+
+/* ---------- proyek: map gambar ---------- */
+.section-intro { margin: -12px 0 40px; }
+.folders { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px 32px; }
+.folders > li { display: flex; }
+.folder {
+  position: relative; flex: 1; display: flex; flex-direction: column;
+  padding-top: 30px; color: inherit; text-decoration: none;
+}
+/* Tiga lapis: punggung map (dengan tab), lembar gambar di dalamnya, lalu sampul depan. */
+.folder-back {
+  position: absolute; inset: 30px 0 0 0; z-index: 0;
+  background: var(--paper-3); border: 1px solid var(--line); border-radius: 0 6px 6px 6px;
+}
+.folder-tab {
+  position: absolute; top: 0; left: 0; z-index: 1; height: 31px; padding: 0 18px;
+  display: flex; align-items: center;
+  background: var(--paper-3); border: 1px solid var(--line); border-bottom: 0; border-radius: 6px 6px 0 0;
+  font-family: var(--f-display); font-size: 15px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2);
+}
+.folder-sheet {
+  position: absolute; left: 7%; right: 7%; top: 46px; height: 180px; z-index: 2; overflow: hidden;
+  background: var(--paper); border: 1px solid var(--line-soft);
+  transition: transform .35s cubic-bezier(.2, .7, .2, 1);
+}
+.folder-sheet img { width: 100%; height: 100%; object-fit: cover; object-position: left top; display: block; }
+.folder-sheet-empty {
+  display: block; width: 100%; height: 100%;
+  background:
+    linear-gradient(to top right, transparent calc(50% - .5px), var(--line-soft) 50%, transparent calc(50% + .5px)),
+    linear-gradient(to top left, transparent calc(50% - .5px), var(--line-soft) 50%, transparent calc(50% + .5px)),
+    var(--paper);
+}
+.folder-front {
+  position: relative; z-index: 3; flex: 1; display: flex; flex-direction: column;
+  margin-top: 72px; padding: 20px 22px 18px;
+  background: var(--paper-2); border: 1px solid var(--line); border-radius: 3px 3px 6px 6px;
+  transition: border-color .2s;
+}
+.folder-title { margin: 0 0 8px; font-family: var(--f-display); font-weight: 600; font-size: 26px; line-height: 1.1; }
+.folder-sum { display: block; color: var(--ink-2); font-size: 15px; }
+.folder-open {
+  display: block; margin-top: auto; padding-top: 16px;
+  font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--line);
+}
+/* Menyorot map = membukanya sedikit: lembar gambar terangkat, sampul menegas. */
+.folder:hover .folder-sheet, .folder:focus-visible .folder-sheet { transform: translateY(-30px); }
+.folder:hover .folder-front { border-color: var(--ink-2); }
+.folder:hover .folder-open { color: var(--amber); text-decoration-color: var(--amber); }
+.folder:active .folder-front { transform: translateY(1px); }
+
+.project-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 10px; font-size: 13px; color: var(--ink-3); }
+.status {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-size: 13px; font-weight: 500; color: var(--ink);
+  border: 1px solid var(--line-soft); padding: 2px 8px; border-radius: var(--radius);
+}
+.status-live { color: var(--live); border-color: rgba(74, 222, 128, .4); }
+.status-live .dot { width: 7px; height: 7px; }
+
+.more { margin: 40px 0 0; color: var(--ink-3); font-size: 15px; }
+.more a { color: var(--ink); text-underline-offset: 3px; }
+
+/* ---------- halaman proyek ---------- */
+.project-page, .page-missing { padding-top: 48px; min-height: 70vh; }
+.back-link {
+  display: inline-flex; align-items: center; min-height: 44px; margin: -8px 0 8px;
+  color: var(--ink-2); font-size: 15px; text-underline-offset: 4px;
+}
+.back-link:hover { color: var(--amber); }
+.project-title {
+  font-family: var(--f-display); font-weight: 700; font-size: clamp(40px, 6vw, 72px);
+  line-height: .98; margin: 8px 0 18px; max-width: 20ch;
+}
+.page-missing .btn { margin-top: 12px; }
+.project-meta-lg { font-size: 15px; }
+.project-figure { margin: 36px 0 48px; padding: clamp(8px, 1.4vw, 16px); border: 1px solid var(--line); background: var(--paper-2); }
+.project-img { display: block; width: 100%; height: auto; }
+.shot {
+  position: relative; aspect-ratio: 16 / 9;
+  display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; padding: 20px;
+  background:
+    linear-gradient(to top right, transparent calc(50% - .5px), var(--line-soft) 50%, transparent calc(50% + .5px)),
+    linear-gradient(to top left, transparent calc(50% - .5px), var(--line-soft) 50%, transparent calc(50% + .5px)),
+    var(--paper);
+}
+.shot-tag { font-size: 15px; font-weight: 600; color: var(--ink-2); }
+.shot-hint { font-size: 14px; color: var(--ink-3); max-width: 40ch; }
+/* Belum ada gambar: kotaknya dibuat pendek supaya isi proyek tidak terdorong ke bawah layar. */
+.project-figure .shot { aspect-ratio: auto; min-height: 220px; }
+
+.project-detail { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
+.rows { margin: 0; }
+.rows > div { display: grid; grid-template-columns: 110px 1fr; gap: 16px; padding: 14px 0; border-top: 1px dashed var(--line-soft); }
+.rows dt { font-size: 14px; color: var(--ink-3); padding-top: 2px; }
+.rows dd { margin: 0; font-size: 17px; color: var(--ink-2); }
+.project-side .spec { margin-bottom: 20px; }
+.links { display: flex; flex-wrap: wrap; gap: 8px; }
+.repo-note { margin: 14px 0 0; font-size: 14px; color: var(--ink-3); max-width: 40ch; }
+
+.next-project { margin-top: 80px; border-top: 1.5px solid var(--line); }
+.next-project a { display: flex; flex-direction: column; gap: 4px; padding: 20px 0; color: inherit; text-decoration: none; }
+.next-label { font-size: 14px; color: var(--ink-3); }
+.next-title { font-family: var(--f-display); font-weight: 600; font-size: clamp(26px, 3.4vw, 36px); line-height: 1.1; }
+.next-project a:hover .next-title { color: var(--amber); }
+
+/* ---------- keahlian: tabel material, bukan kartu ---------- */
+.skills { margin: 0; border-top: 1px solid var(--line); }
+.skills > div {
+  display: grid; grid-template-columns: 260px 1fr; gap: 24px; align-items: baseline;
+  padding: 18px 0; border-bottom: 1px solid var(--line-soft);
+}
+.skills dt { font-family: var(--f-display); font-weight: 600; font-size: 24px; line-height: 1.15; }
+.skills dd { margin: 0; font-size: 17px; color: var(--ink-2); }
+/* Keahlian lain: tabel selebar halaman di bawah model baut, nomornya melanjutkan nomor bagian baut. */
+.skills-more { margin-top: 56px; }
+.skills-more-title { margin: 0 0 14px; font-family: var(--f-display); font-weight: 600; font-size: 28px; line-height: 1.1; }
+.skills-bom > div { grid-template-columns: 300px 1fr; padding: 16px 8px; }
+.skills-bom dt { display: flex; align-items: baseline; gap: 14px; font-size: 22px; }
+.bom-no { flex: none; width: 30px; font-size: 18px; color: var(--ink-3); }
+.skills-bom dd { font-size: 16px; }
+
+/* ---------- pengalaman ---------- */
+.timeline { list-style: none; padding: 0; margin: 0; position: relative; }
+.timeline::before { content: ""; position: absolute; left: 190px; top: 8px; bottom: 8px; border-left: 1px dashed var(--line); }
+.timeline li { display: grid; grid-template-columns: 190px 1fr; gap: 40px; padding: 0 0 40px; position: relative; }
+.timeline li:last-child { padding-bottom: 0; }
+.timeline li::before {
+  content: ""; position: absolute; left: 185px; top: 7px; width: 11px; height: 11px;
+  background: var(--paper); border: 2px solid var(--ink-2); transform: rotate(45deg);
+}
+.when { font-size: 14px; color: var(--ink-2); padding-top: 1px; }
+.where { margin: 0 0 8px; font-size: 15px; color: var(--ink-3); }
+.timeline p.body { font-size: 15px; margin: 0; }
+
+/* ---------- sertifikat ---------- */
+.certs { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
+.certs li {
+  display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 20px; align-items: baseline;
+  padding: 14px 0; border-bottom: 1px solid var(--line-soft);
+}
+.year { font-size: 15px; color: var(--ink-2); }
+.cert-name { font-weight: 500; }
+.issuer { font-size: 14px; color: var(--ink-3); text-align: right; }
+
+/* ---------- kontak ---------- */
+.contact { padding-bottom: 72px; }
+.contact-title {
+  font-family: var(--f-display); font-weight: 700;
+  font-size: clamp(44px, 7vw, 88px); line-height: .95; margin: 0 0 20px; max-width: 16ch;
+}
+.contact-list { list-style: none; padding: 0; margin: 36px 0 0; border-top: 1px solid var(--line); max-width: 720px; }
+.contact-list a {
+  display: grid; grid-template-columns: 110px 1fr; gap: 16px; align-items: baseline;
+  padding: 16px 4px; border-bottom: 1px solid var(--line-soft); text-decoration: none;
+  transition: background-color .15s;
+}
+.contact-list a:hover { background: var(--paper-2); }
+.contact-list a:hover .contact-val { text-decoration: underline; text-underline-offset: 4px; }
+.contact-key { font-size: 14px; color: var(--ink-3); }
+.contact-val { font-size: 20px; font-weight: 500; overflow-wrap: anywhere; }
+
+.footer {
+  max-width: var(--wrap); margin: 0 auto; padding: 20px var(--gutter) 40px;
+  display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  font-size: 14px; color: var(--ink-3); border-top: 1px solid var(--line-soft);
+}
+
+/* ---------- responsif ---------- */
+@media (max-width: 980px) {
+  .nav { display: none; }
+  .topbar .btn { margin-left: auto; }
+  .hero-grid, .split, .skills-grid, .project-detail { grid-template-columns: minmax(0, 1fr); }
+  .tag-stage { margin-top: 0; height: 470px; }
+  /* Satu kolom: lapisan teks dan tag tidak digeser, supaya tidak menimpa kotak judul. */
+  .motion .hero .layer-mid, .motion .hero .layer-near { transform: none; }
+  .skills > div { grid-template-columns: 200px 1fr; }
+  .skills-bom > div { grid-template-columns: 250px 1fr; }
+  .titleblock { grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
+  .titleblock > div { border-left: 0; border-top: 1px solid var(--line-soft); }
+  .titleblock > div:nth-child(-n+2) { border-top: 0; }
+  .titleblock > div:nth-child(even) { border-left: 1px solid var(--line-soft); }
+  .titleblock > div:last-child { grid-column: 1 / -1; border-left: 0; }
+}
+
+@media (max-width: 640px) {
+  body { font-size: 15px; }
+  .sheet { padding: 60px var(--gutter); }
+  .hero { padding-top: 36px; }
+  .hero-lead { font-size: 16px; }
+  .tag-stage { height: 440px; }
+  .titleblock dd { white-space: normal; }
+  .tag { width: 248px; padding: 32px 14px 14px; }
+  .tag-name { font-size: 32px; }
+  .tag-photo { width: 76px; height: 96px; }
+  .bolt3d { aspect-ratio: 4 / 3; }
+  .viewer-actions { width: 100%; }
+  .viewer-actions .btn { flex: 1; }
+  .hero-actions .btn { flex: 1 1 100%; }
+  .sec-head { margin-bottom: 28px; }
+  .folders { grid-template-columns: 1fr; }
+  .folder-sheet { height: 150px; }
+  .folder-front { margin-top: 60px; }
+  .rows > div, .spec > div { grid-template-columns: 1fr; gap: 2px; }
+  .skills > div { grid-template-columns: 1fr; gap: 4px; }
+  .skills-bom > div { grid-template-columns: 1fr; }
+  .skills-bom dd { padding-left: 44px; }
+  .timeline::before { left: 5px; }
+  .timeline li { grid-template-columns: 1fr; gap: 6px; padding-left: 32px; }
+  .timeline li::before { left: 0; }
+  .certs li { grid-template-columns: 52px minmax(0, 1fr); gap: 4px 14px; }
+  .issuer { grid-column: 2; text-align: left; }
+  .contact-list a { grid-template-columns: 1fr; gap: 2px; }
+  .contact-val { font-size: 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

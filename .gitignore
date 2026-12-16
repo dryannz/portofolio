@@ -1,0 +1,8 @@
+node_modules
+dist
+
+# Pengaturan alat bantu (Claude Code), bukan bagian proyek.
+.claude/
+
+# Versi HTML statis lama, sudah diganti versi React. Hapus baris ini kalau ingin ikut disimpan.
+versi-html/
