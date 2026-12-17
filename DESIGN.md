@@ -55,6 +55,7 @@ Three.js baru dimuat saat bagian Keahlian hampir terlihat. Kalau WebGL gagal, ya
 - **Kotak bergaris silang** dipakai sebagai tanda gambar belum ada (foto di tag, tangkapan layar proyek yang belum ada), sama seperti konvensi gambar teknik.
 - **Grid latar** meniru kertas gambar. Ini satu-satunya tekstur, dan alasannya adalah identitas gambar kerja di atas.
 - **Bayangan** hanya ada di tag nama, karena tag itu memang melayang di atas kertas.
+- **Logo** (dipilih pemilik, varian C): huruf A amber di kotak biru tua, garis tengahnya diganti mur segi enam berlubang, dengan jalur sirkuit terukir di kedua kaki. Mur mewakili industri otomotif, jalur mewakili sistem informasi. Dipakai sebagai ikon tab situs dan panel admin. File sumber ada di folder `logo/` (SVG dan PNG 512 px), versi besar memakai bingkai dan tanda sudut gambar kerja.
 
 ## Yang sengaja tidak dipakai
 
