@@ -36,6 +36,8 @@ jobs:
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ftps
+          # Log rinci perintah FTP (password disensor). Kembalikan ke standard kalau deploy sudah lancar.
+          log-level: verbose
           local-dir: ./dist/
           server-dir: ./
           # .htaccess di server berisi baris PHP bawaan cPanel, jadi tidak ditimpa.
