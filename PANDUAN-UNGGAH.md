@@ -135,7 +135,7 @@ Cek `https://adriyan.my.id`, lalu buka salah satu proyek dan tekan F5 di halaman
 
 ## E. Update kode (otomatis dari GitHub)
 
-Setelah disiapkan sekali, setiap `git push` ke branch `main` langsung memperbarui server. Situs di-build ulang lalu dikirim ke `public_html`. Panel admin dipasangi paket Composer lalu dikirim ke `admin.adriyan.my.id`. Yang dikirim hanya file yang berubah.
+Setelah disiapkan sekali, setiap `git push` ke branch `main` langsung memperbarui server. Situs di-build ulang lalu dikirim ke `public_html`. Panel admin dipasangi paket Composer lalu dikirim ke `admin.adriyan.my.id`. Pengiriman memakai lftp lewat FTPS. File kode dan hasil build dikirim ulang setiap deploy, sedangkan `vendor` hanya dikirim kalau ukurannya berubah. File yang dihapus dari repo tidak ikut terhapus di server.
 
 **Yang tidak pernah dikirim atau ditimpa:** `.env`, folder `storage` (log dan sesi login), gambar yang diunggah lewat panel (`public/uploads`), dan `.htaccess` / `.user.ini` / `php.ini` yang diatur cPanel.
 
@@ -146,16 +146,16 @@ Setelah disiapkan sekali, setiap `git push` ke branch `main` langsung memperbaru
    - `deployadmin`, dengan Directory **`admin.adriyan.my.id`**.
 
    Hapus isian otomatis di kolom Directory dulu, lalu ketik persis seperti di atas. Dengan begitu setiap akun hanya bisa menyentuh foldernya sendiri. Pakai tombol **Password Generator**, lalu simpan password-nya di tempat aman.
-2. **Catat alamat server FTP.** Di daftar akun FTP, klik **Configure FTP Client** pada salah satu akun. Pakai isian **FTP Server**, biasanya `ftp.adriyan.my.id`. Nama user lengkapnya berbentuk `deploysitus@adriyan.my.id`.
+2. **Alamat server FTP:** pakai `momoi.kawaiihost.net` (nama server hosting). Sertifikat FTPS terdaftar atas nama itu, jadi koneksinya bisa diperiksa penuh. `ftp.adriyan.my.id` menuju server yang sama, tetapi sertifikatnya tidak cocok dengan nama itu. Nama user lengkapnya berbentuk `deploysitus@adriyan.my.id`.
 3. **Isi GitHub Secrets** di setiap repo: buka **Settings**, lalu **Secrets and variables**, lalu **Actions**, lalu **New repository secret**.
 
    | Secret | Repo `portofolio` | Repo `admin-portoflio` |
    |---|---|---|
-   | `FTP_SERVER` | alamat server FTP | alamat server FTP |
+   | `FTP_SERVER` | `momoi.kawaiihost.net` | `momoi.kawaiihost.net` |
    | `FTP_USERNAME` | `deploysitus@adriyan.my.id` | `deployadmin@adriyan.my.id` |
    | `FTP_PASSWORD` | password akun deploysitus | password akun deployadmin |
 
-4. **Push folder `.github`** di kedua repo, lalu pantau tab **Actions** di GitHub. Kiriman admin yang pertama butuh waktu lama (sekitar 6.400 file, termasuk `vendor`). Kiriman berikutnya jauh lebih cepat karena hanya file yang berubah yang dikirim.
+4. **Push folder `.github`** di kedua repo, lalu pantau tab **Actions** di GitHub. Deploy biasanya selesai dalam beberapa menit.
 
 ### Sehari-hari
 
