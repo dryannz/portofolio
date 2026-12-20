@@ -58,10 +58,10 @@ Catat nama database lengkap, nama user lengkap, dan password-nya. Ketiganya dipa
 
 cPanel > **Domains** (atau **Subdomains** di cPanel lama) > buat `admin.adriyan.my.id`.
 
-- Document root: `portofolio-admin/public`
+- cPanel otomatis membuat folder `admin.adriyan.my.id` di home. Setelah subdomain jadi, buka **Domains** > **Manage** pada subdomain itu, lalu ubah **Document Root** menjadi `admin.adriyan.my.id/public`.
 - Kalau ada pilihan "Share document root", jangan dicentang.
 
-Folder `portofolio-admin` sengaja berada di luar `public_html`. Hanya folder `public` di dalamnya yang bisa dibuka dari internet. Kode, `.env`, dan database tidak bisa diakses dari luar.
+Folder `admin.adriyan.my.id` berada di luar `public_html`. Hanya folder `public` di dalamnya yang bisa dibuka dari internet. Kode, `.env`, dan database tidak bisa diakses dari luar.
 
 ### 3. Pastikan PHP 8.4 dan HTTPS aktif
 
@@ -76,16 +76,16 @@ HTTPS wajib: panel admin hanya mengirim cookie login lewat HTTPS. Tanpa sertifik
 cPanel > **File Manager**:
 
 1. Buka folder home (folder paling atas, yang berisi `public_html`). Jangan masuk ke `public_html`.
-2. Buat folder `portofolio-admin`, lalu masuk ke folder itu.
+2. Masuk ke folder `admin.adriyan.my.id`.
 3. **Upload** `portofolio-admin-<tanggal>.zip`.
-4. Klik kanan zip > **Extract** ke folder `portofolio-admin` itu sendiri.
-5. Periksa: di dalam `portofolio-admin` harus langsung ada folder `app`, `public`, `vendor`, dan lain-lain, bukan folder bertingkat lagi.
+4. Klik kanan zip > **Extract** ke folder `admin.adriyan.my.id` itu sendiri.
+5. Periksa: di dalam `admin.adriyan.my.id` harus langsung ada folder `app`, `public`, `vendor`, dan lain-lain, bukan folder bertingkat lagi.
 6. Zip-nya boleh dihapus setelah diekstrak.
 
 ### 5. Buat file `.env`
 
 1. Di File Manager, klik **Settings** (kanan atas), centang **Show Hidden Files**.
-2. Di folder `portofolio-admin`, klik **+ File**, beri nama `.env`.
+2. Di folder `admin.adriyan.my.id`, klik **+ File**, beri nama `.env`.
 3. Klik kanan `.env` > **Edit**. Buka `D:\Adriyan\portofolio-admin\.env.produksi` di laptop dengan Notepad, salin semua isinya, lalu tempel.
 4. Ganti tiga baris ini dengan data dari langkah 1:
    ```
@@ -133,19 +133,46 @@ Cek `https://adriyan.my.id`, lalu buka salah satu proyek dan tekan F5 di halaman
 - **Menyembunyikan** lebih aman daripada menghapus: data tetap tersimpan dan bisa ditampilkan lagi.
 - **Gambar proyek**: unggah JPG, PNG, atau WebP sampai 5 MB. Panel mengubahnya ke WebP dan mengecilkannya ke lebar 1600 piksel. Gambar tampil utuh di situs, tidak dipotong.
 
-## E. Update kode
+## E. Update kode (otomatis dari GitHub)
 
-- **Panel admin berubah** (fitur baru): jalankan langkah A, unggah zip admin yang baru ke `portofolio-admin`, ekstrak, pilih timpa. `.env` dan gambar yang sudah diunggah tidak ikut tertimpa. Kalau update itu mengubah struktur database, buka menu **Status** di panel admin dan tekan **Perbarui database**.
-- **Tampilan situs berubah**: jalankan langkah A, lalu ulangi bagian C (cadangkan baris cPanel di `.htaccess` lagi kalau ada).
+Setelah disiapkan sekali, setiap `git push` ke branch `main` langsung memperbarui server. Situs di-build ulang lalu dikirim ke `public_html`. Panel admin dipasangi paket Composer lalu dikirim ke `admin.adriyan.my.id`. Yang dikirim hanya file yang berubah.
+
+**Yang tidak pernah dikirim atau ditimpa:** `.env`, folder `storage` (log dan sesi login), gambar yang diunggah lewat panel (`public/uploads`), dan `.htaccess` / `.user.ini` / `php.ini` yang diatur cPanel.
+
+### Persiapan (sekali saja)
+
+1. **Buat dua akun FTP** di cPanel, menu **FTP Accounts**:
+   - `deploysitus`, dengan Directory **`public_html`**.
+   - `deployadmin`, dengan Directory **`admin.adriyan.my.id`**.
+
+   Hapus isian otomatis di kolom Directory dulu, lalu ketik persis seperti di atas. Dengan begitu setiap akun hanya bisa menyentuh foldernya sendiri. Pakai tombol **Password Generator**, lalu simpan password-nya di tempat aman.
+2. **Catat alamat server FTP.** Di daftar akun FTP, klik **Configure FTP Client** pada salah satu akun. Pakai isian **FTP Server**, biasanya `ftp.adriyan.my.id`. Nama user lengkapnya berbentuk `deploysitus@adriyan.my.id`.
+3. **Isi GitHub Secrets** di setiap repo: buka **Settings**, lalu **Secrets and variables**, lalu **Actions**, lalu **New repository secret**.
+
+   | Secret | Repo `portofolio` | Repo `admin-portoflio` |
+   |---|---|---|
+   | `FTP_SERVER` | alamat server FTP | alamat server FTP |
+   | `FTP_USERNAME` | `deploysitus@adriyan.my.id` | `deployadmin@adriyan.my.id` |
+   | `FTP_PASSWORD` | password akun deploysitus | password akun deployadmin |
+
+4. **Push folder `.github`** di kedua repo, lalu pantau tab **Actions** di GitHub. Kiriman admin yang pertama butuh waktu lama (sekitar 6.400 file, termasuk `vendor`). Kiriman berikutnya jauh lebih cepat karena hanya file yang berubah yang dikirim.
+
+### Sehari-hari
+
+- Ubah kode di laptop, lalu jalankan `git add .`, `git commit -m "..."`, dan `git push`. Tunggu tanda centang hijau di tab **Actions**.
+- Kalau ada tanda silang merah, klik run-nya untuk melihat langkah mana yang gagal. Server tetap memakai versi sebelumnya.
+- Kalau update admin menambah migrasi database, buka panel admin, menu **Status**, lalu tekan **Perbarui database**.
+- Deploy juga bisa dijalankan ulang tanpa push: tab **Actions**, pilih workflow, lalu **Run workflow**.
+- **Aturan halaman situs** (`public/.htaccess`) tidak ikut dikirim, karena file di server juga berisi baris PHP dari cPanel. Kalau aturannya diubah, salin perubahannya manual ke `public_html/.htaccess`, dan biarkan baris cPanel tetap ada.
 
 ## F. Kalau ada masalah
 
 | Gejala | Cek |
 |---|---|
-| Halaman admin "500 Server Error" | Buka `portofolio-admin/storage/logs/laravel.log` di File Manager, lihat baris error terakhir. Biasanya data database di `.env` salah. |
+| Halaman admin "500 Server Error" | Buka `admin.adriyan.my.id/storage/logs/laravel.log` di File Manager, lihat baris error terakhir. Biasanya data database di `.env` salah. |
 | `/setup` menampilkan 404 | Token di alamat tidak sama dengan `SETUP_TOKEN` di `.env`, atau `.env` belum dibuat. |
 | Login selalu kembali ke halaman Masuk | HTTPS belum aktif untuk `admin.adriyan.my.id` (langkah B3). |
-| Gambar gagal diunggah | Ekstensi `gd` belum aktif, atau folder `portofolio-admin/public/uploads/proyek` tidak bisa ditulis (izin folder harus 755). |
+| Gambar gagal diunggah | Ekstensi `gd` belum aktif, atau folder `admin.adriyan.my.id/public/uploads/proyek` tidak bisa ditulis (izin folder harus 755). |
 | Situs tidak ikut berubah | Buka `https://admin.adriyan.my.id/api/portofolio`. Kalau itu error, situs sedang memakai data bawaan. |
 | Halaman proyek 404 saat di-refresh | `.htaccess` situs tidak ada di `public_html` (bagian C). |
 
