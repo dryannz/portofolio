@@ -155,26 +155,6 @@ export function Pengalaman() {
   );
 }
 
-export function Sertifikat() {
-  const { sertifikat } = useData();
-  if (sertifikat.length === 0) return null;
-  return (
-    <section className="sheet" id="sertifikat" aria-labelledby="sertifikat-title">
-      <SheetLabel no={6} judul="Sertifikasi" />
-      <SectionHead id="sertifikat-title">Sertifikat dan pelatihan</SectionHead>
-      <ul className="certs">
-        {sertifikat.map((s) => (
-          <li key={s.nama}>
-            <span className="year">{s.tahun}</span>
-            <span className="cert-name">{s.nama}</span>
-            <span className="issuer">{s.penerbit}</span>
-          </li>
-        ))}
-      </ul>
-    </section>
-  );
-}
-
 export function Kontak() {
   return (
     <section className="sheet contact" id="kontak" aria-labelledby="kontak-title">

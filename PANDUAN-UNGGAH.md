@@ -132,10 +132,12 @@ Cek `https://adriyan.my.id`, lalu buka salah satu proyek dan tekan F5 di halaman
 - **Mengubah isi** (proyek, gambar, pengalaman, sertifikat, status): cukup lewat `https://admin.adriyan.my.id`. Situs langsung ikut berubah saat dibuka ulang. Tidak perlu build atau unggah apa pun.
 - **Menyembunyikan** lebih aman daripada menghapus: data tetap tersimpan dan bisa ditampilkan lagi.
 - **Gambar proyek**: unggah JPG, PNG, atau WebP sampai 5 MB. Panel mengubahnya ke WebP dan mengecilkannya ke lebar 1600 piksel. Gambar tampil utuh di situs, tidak dipotong.
+- **Gambar sertifikat**: di form sertifikat, unggah file PDF, JPG, PNG, atau WebP. Untuk PDF, halaman pertamanya diubah jadi gambar di browser Anda dulu (ada pratinjaunya), baru dikirim. Periksa pratinjaunya: kalau ada NIK, tanggal lahir, atau alamat, samarkan dulu karena situs ini publik.
+- **Nomor, masa berlaku, dan tautan cek keaslian** sertifikat bersifat opsional. Kalau diisi, situs menampilkan tombol "Cek keaslian" dan "Salin nomor" di lampiran sertifikat. Untuk sertifikat BNSP, tautannya `https://bnsp.go.id/check-certification`.
 
 ## E. Update kode (otomatis dari GitHub)
 
-Setelah disiapkan sekali, setiap `git push` ke branch `main` langsung memperbarui server. Situs di-build ulang lalu dikirim ke `public_html`. Panel admin dipasangi paket Composer lalu dikirim ke `admin.adriyan.my.id`. Pengiriman memakai lftp lewat FTPS. File kode dan hasil build dikirim ulang setiap deploy, sedangkan `vendor` hanya dikirim kalau ukurannya berubah. File yang dihapus dari repo tidak ikut terhapus di server.
+Setelah disiapkan sekali, setiap `git push` ke branch `main` langsung memperbarui server. Situs di-build ulang lalu dikirim ke `public_html`. Panel admin dipasangi paket Composer lalu dikirim ke `admin.adriyan.my.id`. Pengiriman memakai lftp lewat FTPS. File kode dan hasil build dikirim ulang setiap deploy, sedangkan folder `vendor` hanya dikirim kalau `composer.lock` berubah (mengeceknya lewat FTP butuh 15 sampai 30 menit). Untuk memaksa, buka **Actions** > **Deploy admin ke cPanel** > **Run workflow**, lalu centang pilihan vendor. File yang dihapus dari repo tidak ikut terhapus di server.
 
 **Yang tidak pernah dikirim atau ditimpa:** `.env`, folder `storage` (log dan sesi login), gambar yang diunggah lewat panel (`public/uploads`), dan `.htaccess` / `.user.ini` / `php.ini` yang diatur cPanel.
 

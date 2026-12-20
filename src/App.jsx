@@ -1,5 +1,6 @@
 import { useLayoutEffect } from "react";
-import { Topbar, Hero, Profil, Pengalaman, Sertifikat, Kontak, Footer } from "./components/Sections.jsx";
+import { Topbar, Hero, Profil, Pengalaman, Kontak, Footer } from "./components/Sections.jsx";
+import { Sertifikat } from "./components/Sertifikat.jsx";
 import Proyek from "./components/Proyek.jsx";
 import ProyekDetail from "./components/ProyekDetail.jsx";
 import Keahlian from "./components/Keahlian.jsx";
