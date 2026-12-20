@@ -27,6 +27,10 @@ jobs:
 
       - name: Kirim ke public_html
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        env:
+          # Server FTP hosting (ProFTPD) memutus jalur data kalau memakai TLS 1.3.
+          # TLS 1.2 tetap terenkripsi.
+          NODE_OPTIONS: --tls-max-v1.2
         with:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
